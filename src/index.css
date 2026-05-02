@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dakar Connect — Design System
+   Inspired by Senegalese flag (green / yellow / red) on a modern dark base.
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark by default — sportif, technologique */
+    --background: 220 25% 7%;
+    --foreground: 40 30% 96%;
+
+    --card: 220 22% 10%;
+    --card-foreground: 40 30% 96%;
+
+    --popover: 220 22% 10%;
+    --popover-foreground: 40 30% 96%;
+
+    /* Senegal green */
+    --primary: 145 75% 38%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 145 80% 50%;
+
+    /* Senegal yellow */
+    --secondary: 45 100% 55%;
+    --secondary-foreground: 220 30% 10%;
+
+    --muted: 220 18% 14%;
+    --muted-foreground: 220 10% 65%;
+
+    /* Senegal red — also used as accent */
+    --accent: 358 75% 52%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 358 80% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 18% 18%;
+    --input: 220 18% 16%;
+    --ring: 145 75% 45%;
+
+    --radius: 1rem;
+
+    /* Brand gradients */
+    --gradient-senegal: linear-gradient(135deg, hsl(145 75% 38%) 0%, hsl(45 100% 55%) 50%, hsl(358 75% 52%) 100%);
+    --gradient-hero: linear-gradient(160deg, hsl(220 30% 8%) 0%, hsl(145 50% 12%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(220 22% 12%) 0%, hsl(220 22% 9%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(145 75% 38%), hsl(145 80% 50%));
+    --gradient-accent: linear-gradient(135deg, hsl(358 75% 52%), hsl(15 85% 55%));
+    --gradient-gold: linear-gradient(135deg, hsl(45 100% 55%), hsl(38 100% 50%));
+
+    /* Shadows */
+    --shadow-glow: 0 10px 40px -10px hsl(145 80% 45% / 0.4);
+    --shadow-card: 0 8px 30px -12px hsl(220 50% 2% / 0.6);
+    --shadow-accent: 0 10px 30px -10px hsl(358 75% 50% / 0.4);
+
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 220 22% 9%;
+    --sidebar-foreground: 40 30% 96%;
+    --sidebar-primary: 145 75% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 18% 14%;
+    --sidebar-accent-foreground: 40 30% 96%;
+    --sidebar-border: 220 18% 18%;
+    --sidebar-ring: 145 75% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .bg-senegal {
+    background-image: var(--gradient-senegal);
+  }
+  .bg-hero {
+    background-image: var(--gradient-hero);
+  }
+  .bg-card-gradient {
+    background-image: var(--gradient-card);
+  }
+  .bg-primary-gradient {
+    background-image: var(--gradient-primary);
+  }
+  .bg-accent-gradient {
+    background-image: var(--gradient-accent);
+  }
+  .bg-gold-gradient {
+    background-image: var(--gradient-gold);
+  }
+  .text-senegal {
+    background: var(--gradient-senegal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .shadow-card-soft {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-accent-glow {
+    box-shadow: var(--shadow-accent);
+  }
+}
+
+/* Phone frame shell */
+.phone-shell {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  position: relative;
+  background: hsl(var(--background));
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .phone-shell {
+    min-height: 880px;
+    height: 880px;
+    margin-block: 2rem;
+    border-radius: 2.5rem;
+    border: 1px solid hsl(var(--border));
+    box-shadow: 0 40px 80px -20px hsl(220 50% 2% / 0.8), 0 0 0 12px hsl(220 25% 4%);
+    overflow: hidden;
+  }
+}
+
+/* Animations */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 hsl(var(--accent) / 0.6); }
+  100% { box-shadow: 0 0 0 24px hsl(var(--accent) / 0); }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slide-up 0.4s var(--transition-smooth);
+}
+
+/* Hide scrollbars on horizontal carousels */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
